@@ -302,8 +302,8 @@ class HOPEAttentionBlock(nn.Module):
         for start in range(0, seq_len, base_chunk):
             end = min(start + base_chunk, seq_len)
             chunk_in = x[:, start:end, :]
-            chunk_teach = teach_signal[:, start:end, :]
-            chunk_active = active_mask[:, start:end]
+            slice_teach = teach_signal[:, start:end, :]
+            slice_active = active_mask[:, start:end]
 
             current = chunk_in
             level_inputs: dict[str, torch.Tensor] = {}
@@ -317,8 +317,8 @@ class HOPEAttentionBlock(nn.Module):
                 level_name = spec.name
                 buffer = buffers[level_name]
                 buffer.inputs.append(level_inputs[level_name].detach())
-                buffer.teach.append(chunk_teach)
-                buffer.active.append(chunk_active)
+                buffer.teach.append(slice_teach)
+                buffer.active.append(slice_active)
                 buffer.count += end - start
                 update_period = int(spec.update_period)
                 while update_period > 0 and buffer.count >= update_period:
@@ -408,8 +408,8 @@ class HOPEAttentionBlock(nn.Module):
         for start in range(0, seq_len, base_chunk):
             end = min(start + base_chunk, seq_len)
             chunk_in = x[:, start:end, :]
-            chunk_teach = teach_signal[:, start:end, :]
-            chunk_active = active_mask[:, start:end]
+            slice_teach = teach_signal[:, start:end, :]
+            slice_active = active_mask[:, start:end]
 
             current = chunk_in
             level_inputs: dict[str, torch.Tensor] = {}
@@ -427,8 +427,8 @@ class HOPEAttentionBlock(nn.Module):
                     buffer.inputs.append(level_inputs[level_name])
                 else:
                     buffer.inputs.append(level_inputs[level_name].detach())
-                buffer.teach.append(chunk_teach)
-                buffer.active.append(chunk_active)
+                buffer.teach.append(slice_teach)
+                buffer.active.append(slice_active)
                 buffer.count += end - start
                 update_period = int(spec.update_period)
                 while update_period > 0 and buffer.count >= update_period:
@@ -901,8 +901,8 @@ class HOPESelfModBlock(nn.Module):
         for start in range(0, seq_len, base_chunk):
             end = min(start + base_chunk, seq_len)
             chunk_in = x[:, start:end, :]
-            chunk_teach = teach_signal[:, start:end, :]
-            chunk_active = active_mask[:, start:end]
+            slice_teach = teach_signal[:, start:end, :]
+            slice_active = active_mask[:, start:end]
 
             current = chunk_in
             level_inputs: dict[str, torch.Tensor] = {}
@@ -916,8 +916,8 @@ class HOPESelfModBlock(nn.Module):
                 level_name = spec.name
                 buffer = buffers[level_name]
                 buffer.inputs.append(level_inputs[level_name].detach())
-                buffer.teach.append(chunk_teach)
-                buffer.active.append(chunk_active)
+                buffer.teach.append(slice_teach)
+                buffer.active.append(slice_active)
                 buffer.count += end - start
                 update_period = int(spec.update_period)
                 while update_period > 0 and buffer.count >= update_period:
@@ -1006,8 +1006,8 @@ class HOPESelfModBlock(nn.Module):
         for start in range(0, seq_len, base_chunk):
             end = min(start + base_chunk, seq_len)
             chunk_in = x[:, start:end, :]
-            chunk_teach = teach_signal[:, start:end, :]
-            chunk_active = active_mask[:, start:end]
+            slice_teach = teach_signal[:, start:end, :]
+            slice_active = active_mask[:, start:end]
 
             current = chunk_in
             level_inputs: dict[str, torch.Tensor] = {}
@@ -1022,8 +1022,8 @@ class HOPESelfModBlock(nn.Module):
                 level_name = spec.name
                 buffer = buffers[level_name]
                 buffer.inputs.append(level_inputs[level_name].detach())
-                buffer.teach.append(chunk_teach)
-                buffer.active.append(chunk_active)
+                buffer.teach.append(slice_teach)
+                buffer.active.append(slice_active)
                 buffer.count += end - start
                 update_period = int(spec.update_period)
                 while update_period > 0 and buffer.count >= update_period:
@@ -1453,8 +1453,8 @@ class HOPEBlock(nn.Module):
         for start in range(0, seq_len, base_chunk):
             end = min(start + base_chunk, seq_len)
             chunk_in = x[:, start:end, :]
-            chunk_teach = teach_signal[:, start:end, :]
-            chunk_active = active_mask[:, start:end]
+            slice_teach = teach_signal[:, start:end, :]
+            slice_active = active_mask[:, start:end]
 
             current = chunk_in
             level_inputs: dict[str, torch.Tensor] = {}
@@ -1468,8 +1468,8 @@ class HOPEBlock(nn.Module):
                 level_name = spec.name
                 buffer = buffers[level_name]
                 buffer.inputs.append(level_inputs[level_name].detach())
-                buffer.teach.append(chunk_teach)
-                buffer.active.append(chunk_active)
+                buffer.teach.append(slice_teach)
+                buffer.active.append(slice_active)
                 buffer.count += end - start
                 update_period = int(spec.update_period)
                 while update_period > 0 and buffer.count >= update_period:
@@ -1558,8 +1558,8 @@ class HOPEBlock(nn.Module):
         for start in range(0, seq_len, base_chunk):
             end = min(start + base_chunk, seq_len)
             chunk_in = x[:, start:end, :]
-            chunk_teach = teach_signal[:, start:end, :]
-            chunk_active = active_mask[:, start:end]
+            slice_teach = teach_signal[:, start:end, :]
+            slice_active = active_mask[:, start:end]
 
             current = chunk_in
             level_inputs: dict[str, torch.Tensor] = {}
@@ -1574,8 +1574,8 @@ class HOPEBlock(nn.Module):
                 level_name = spec.name
                 buffer = buffers[level_name]
                 buffer.inputs.append(level_inputs[level_name].detach())
-                buffer.teach.append(chunk_teach)
-                buffer.active.append(chunk_active)
+                buffer.teach.append(slice_teach)
+                buffer.active.append(slice_active)
                 buffer.count += end - start
                 update_period = int(spec.update_period)
                 while update_period > 0 and buffer.count >= update_period:
